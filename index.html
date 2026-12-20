@@ -324,6 +324,8 @@ input{font:inherit}
 .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:4px 14px}
 .mcard{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;cursor:pointer}
 .mcard .img{position:absolute;inset:0}
+.mcard .mins{position:absolute;top:8px;left:8px;width:34%;aspect-ratio:3/4;border-radius:9px;border:1.5px solid #000;background:#222 center/cover no-repeat}
+.vimg{position:relative}.vins{position:absolute;top:12px;left:12px;width:30%;aspect-ratio:3/4;border-radius:12px;border:2px solid #000;background:#222 center/cover no-repeat}
 .mcard .ml{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 .mcard .ml b{display:block;font-size:13px}.mcard .ml span{font-size:11.5px;color:#cfd1d6}
 
@@ -852,7 +854,7 @@ profile(){ return `<div class="screen has-tabs">
 memories(){ const cal=S.memTab==="calendar"; const all=allMems();
   return `<div class="screen has-tabs">${status()}
   <div class="mtabs"><div class="seg"><button class="${!cal?"on":""}" data-mtab="grid">Memories</button><button class="${cal?"on":""}" data-mtab="calendar">Calendar</button></div><button class="selbtn">Select</button></div>
-  <div class="body"><button class="recapcard" data-act="openrecap"><span class="rc-th">${["aria","jake","sera"].map(i=>`<i ${bg(FR[i].back)}></i>`).join("")}</span><span class="rcx"><b>Your Theme Week Recap</b><span>Dec 21 – 27 · you + 7 friends</span></span><span class="play">${I.play}</span></button>${cal ? months(all) : `<div class="mgrid">${[...all].reverse().map(x=>`<div class="mcard" data-view="${x.id}"><div class="img" ${bg(x.img)}></div><div class="ml"><b>${fmtDate(x.y,x.m,x.d)}</b><span>${x.loc}</span></div></div>`).join("")}</div>`}</div>
+  <div class="body"><button class="recapcard" data-act="openrecap"><span class="rc-th">${["aria","jake","sera"].map(i=>`<i ${bg(FR[i].back)}></i>`).join("")}</span><span class="rcx"><b>Your Theme Week Recap</b><span>Dec 21 – 27 · you + 7 friends</span></span><span class="play">${I.play}</span></button>${cal ? months(all) : `<div class="mgrid">${[...all].reverse().map(x=>`<div class="mcard" data-view="${x.id}"><div class="img" ${bg(x.img)}></div>${x.front?`<div class="mins" ${bg(x.front)}></div>`:""}<div class="ml"><b>${fmtDate(x.y,x.m,x.d)}</b><span>${x.loc}</span></div></div>`).join("")}</div>`}</div>
   ${tabbar("mem")}<div class="homebar"></div></div>`; },
 
 chat(){ if(S.chat) return thread(S.chat);
@@ -883,7 +885,7 @@ function post(f){
   ${S.openComment===f.id?`<form class="cform" data-cform="${f.id}"><input id="cin" placeholder="Say something nice…" maxlength="120" autocomplete="off"><button>Send</button></form>`:""}`:""}
   </div>`;
 }
-function allMems(){ const l=[...MEMS]; if(S.posted) l.push({id:"today",img:meImgs()[0],y:2026,m:11,d:21,loc:"Boston, Beacon Hill",alt:"Today's festive BeReal",today:true}); return l; }
+function allMems(){ const l=[...MEMS]; if(S.posted) l.push({id:"today",img:meImgs()[0],front:meImgs()[1],y:2026,m:11,d:21,loc:"San Francisco, Sunset District",alt:"Today's festive BeReal",today:true}); return l; }
 function months(list){
   const keys=[...new Set(list.map(x=>x.y*12+x.m))].sort((a,b)=>a-b);
   return keys.map(k=>{ const y=Math.floor(k/12), m=k%12; const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
@@ -969,7 +971,7 @@ function musicSheet(){ return `<div class="sheet-bg" data-act="closesheet"></div
   ${S.song?`<button class="btn ghost" style="margin-top:10px" data-act="songclear">Remove music</button>`:""}</div>`; }
 const unreadN=()=>Object.values(S.unread).filter(Boolean).length;
 function viewer(){ const x=allMems().find(m=>m.id===S.viewer); if(!x) return "";
-  return `<div class="viewer"><button class="x" data-act="closeview" aria-label="Close">${I.close}</button><div class="vimg" ${bg(x.img)} role="img" aria-label="${x.alt}"></div>
+  return `<div class="viewer"><button class="x" data-act="closeview" aria-label="Close">${I.close}</button><div class="vimg" ${bg(x.img)} role="img" aria-label="${x.alt}">${x.front?`<div class="vins" ${bg(x.front)}></div>`:""}</div>
   <div class="vt"><b>${x.loc}</b><span>${fmtDate(x.y,x.m,x.d)}</span></div></div>`; }
 
 /* ---------- render ---------- */
