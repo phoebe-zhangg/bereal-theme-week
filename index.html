@@ -31,8 +31,8 @@ input{font:inherit}
 .item{display:flex;gap:12px;padding:9px 12px;align-items:flex-start;border-radius:16px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
 .item:hover{background:#0c0f15}
 .item.on{background:rgba(255,255,255,.08);border-color:transparent;box-shadow:none}
-.item .num{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #2c3039;display:grid;place-items:center;font-size:12px;color:#8a8d95;margin-top:1px}
-.item.on .num{border-color:#fff;color:#fff;background:transparent;font-weight:700}
+.item .num{flex:none;width:24px;height:24px;display:grid;place-items:center;font-size:12px;color:#8a8d95;margin-top:0}
+.item.on .num{color:#fff}
 .item h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
 .item p{font-size:14px;line-height:1.4;color:#9a9ca3;margin-top:2px}
 .item .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:5px}
@@ -73,6 +73,8 @@ input{font:inherit}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600}
 .img{background:#16181d center/cover no-repeat}
 .foot{padding:10px 24px 34px;flex:none}
+.camtheme{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:#FFD68E;margin:-2px 0 10px}
+.foot .link{margin-top:6px}
 .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#fff;opacity:.9;z-index:70;pointer-events:none}
 .streak{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 8px;border-radius:15px;background:#15171c;border:1px solid #262930;font-size:14px;font-weight:700}
 .streak.bump{animation:bump .7s cubic-bezier(.3,1.6,.5,1)}
@@ -124,6 +126,15 @@ input{font:inherit}
 .how{display:flex;flex-direction:column;gap:16px}
 .how div{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.4;color:#cfd1d6}
 .how svg{flex:none;margin-top:1px}
+
+.pop-dim{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:80;animation:fade .25s ease}
+.pop{position:absolute;left:10px;right:10px;bottom:10px;z-index:81;border-radius:40px;background:#121214;border:1px solid #26262a;display:flex;flex-direction:column;animation:popup .38s cubic-bezier(.2,.8,.2,1)}
+.pop-x{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:#2a2a2e;display:grid;place-items:center;z-index:2}
+.pop-x:hover{background:#36363b}
+.pop.intro .body{padding:30px 26px 0;flex:none;overflow:visible}
+.pop .foot{padding:26px 18px 18px}
+@keyframes popup{from{transform:translateY(105%)}to{transform:none}}
+.noanim .pop,.noanim+.pop-dim{animation:none}
 
 /* theme */
 .theme .body{padding:6px 22px 0;display:flex;flex-direction:column}
@@ -205,15 +216,16 @@ input{font:inherit}
 
 /* feed */
 .fhead{display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:46px;flex:none}
-.fhead .ib{width:38px;height:38px;display:grid;place-items:center;border-radius:50%}
-.fhead .ib:hover{background:#15171c}
+.fhead .ib{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#1c1c1e}
+.fhead .nb{position:absolute;top:-4px;right:-6px;min-width:20px;height:18px;padding:0 4px;border-radius:9px;background:#FF3B30;color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.fhead .ib:hover{background:#2a2a2d}
 .ftabs{display:flex;justify-content:center;gap:26px;font-size:15px;font-weight:600;color:#8a8d95;padding:4px 0 10px;flex:none}
-.ftabs button{padding-bottom:6px;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
-.ftabs button.on{color:#fff;border-color:#fff}
+.ftabs button{padding-bottom:6px;border-bottom:0;display:flex;align-items:center;gap:6px}
+.ftabs button.on{color:#fff}
 .ftabs .tw{color:#8a8d95}
 .ftabs .tw svg{width:17px;height:17px}
 .ftabs .tw:not(.on) svg{filter:grayscale(1) brightness(.75)}
-.ftabs .tw.on{border-color:var(--neon);color:var(--neon-hi)}
+.ftabs .tw.on{color:var(--neon-hi)}
 .tw-btn{margin-top:16px;height:50px;padding:0 24px;border-radius:999px;background:#fff;color:#000!important;font-size:17px;font-weight:700;letter-spacing:-.01em}
 .tw-btn:hover{background:#e9e9ec}
 .toast{position:absolute;top:56px;left:12px;right:12px;z-index:50;background:#fff;color:#000;border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 30px rgba(242,180,92,.35);animation:toast 4s cubic-bezier(.2,.9,.3,1) forwards}
@@ -230,8 +242,8 @@ input{font:inherit}
 .mine .thumb .s{position:absolute;top:6px;left:6px;width:36%;aspect-ratio:3/4;border-radius:7px;border:1.5px solid #000;overflow:hidden}
 .mine .cap{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:14px;max-width:300px;text-align:center}
 .mine .meta{font-size:16px;color:#8a8d95;margin-top:4px;text-align:center}
-.mine .acts{display:flex;gap:18px;margin-top:16px}
-.mine .acts button{width:52px;height:52px;border-radius:50%;background:#26272b;display:grid;place-items:center}
+.mine .acts{display:flex;gap:16px;margin-top:16px}
+.mine .acts button{width:48px;height:48px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center}
 .mine .acts button:hover{background:#323338}
 .mine .acts button.on{background:#3a3b40}
 .mine .tagline{font-size:14px;color:#cfd1d6;margin-top:6px}
@@ -278,9 +290,9 @@ input{font:inherit}
 .prof .handle{font-size:14.5px;color:#fff;font-weight:600;margin-top:4px;display:flex;align-items:center;gap:5px}
 .prof .stats{font-size:13.5px;color:#a3a5ab;margin-top:14px}
 .prof .row{display:flex;gap:10px;margin-top:14px;align-items:center}
-.prof .row .btn{height:40px;font-size:15px;border-radius:20px;background:#fff;color:#000}
-.prof .row .btn:hover{background:#e8e8e8}
-.prof .row .sq{flex:none;width:40px;height:40px;border-radius:50%;background:#2a2a2e;display:grid;place-items:center}
+.prof .row .btn{height:40px;font-size:15px;border-radius:20px;background:#1c1c1f;color:#fff}
+.prof .row .btn:hover{background:#28282c}
+.prof .row .sq{flex:none;width:40px;height:40px;border-radius:50%;background:#1c1c1f;display:grid;place-items:center}
 .fillcard{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 12px 12px 14px;border-radius:16px;background:#1c1c1f}
 .fillcard p{flex:1;font-size:14px;line-height:1.35;color:#fff}
 .fillcard .fill{flex:none;height:32px;padding:0 16px;border-radius:16px;background:#fff;color:#000;font-weight:700;font-size:14px}
@@ -336,7 +348,8 @@ input{font:inherit}
 .bub.them{align-self:flex-start;background:#1a1c21;border-bottom-left-radius:6px}
 .bub.me{align-self:flex-end;background:var(--sunset);color:var(--on-sun);border-bottom-right-radius:6px}
 .shared{align-self:flex-start;width:170px;border-radius:18px;overflow:hidden;background:#1a1c21;cursor:pointer}
-.shared .sp{position:relative;aspect-ratio:3/4}
+.thread .shared{display:block;flex:none}
+.shared .sp{position:relative;aspect-ratio:3/4;width:100%}
 .shared .sp .img{position:absolute;inset:0}
 .shared .sp .s{position:absolute;top:6px;left:6px;width:34%;aspect-ratio:3/4;border-radius:7px;border:1.5px solid #000;overflow:hidden}
 .shared div.lab{padding:8px 10px;font-size:12.5px;color:#a9abb2}
@@ -357,7 +370,7 @@ input{font:inherit}
 .tab{position:relative}
 /* chat list like BeReal */
 .chathead{display:flex;align-items:center;justify-content:center;position:relative;height:46px;flex:none;font-size:18px;font-weight:700}
-.chathead .compose{position:absolute;right:14px;width:40px;height:40px;border-radius:50%;background:#1a1c21;display:grid;place-items:center}
+.chathead .compose{position:absolute;right:14px;width:42px;height:42px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center}
 .chathead .compose:hover{background:#25272d}
 .search{margin:4px 14px 8px;display:flex;align-items:center;gap:8px;background:#16181c;border-radius:14px;padding:0 12px;height:40px;color:#8a8d95;font-size:15px}
 .search input{flex:1;background:none;border:0;color:#fff;outline:none;font-size:15px}
@@ -371,6 +384,7 @@ input{font:inherit}
 .shared .lk b{font-size:14px}
 .shared .lk .pill{margin-top:6px;background:#fff;color:#000;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:999px}
 .shared.mine{align-self:flex-end}
+.rconf svg{width:64px;height:64px;stroke-width:1.5}
 /* send sheet */
 .sheet-bg{position:absolute;inset:0;z-index:85;background:rgba(0,0,0,.55);animation:fade .2s}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:86;background:#111216;border-radius:28px 28px 0 0;border-top:1px solid #23252b;padding:10px 16px 34px;animation:up .32s cubic-bezier(.2,.9,.3,1);max-height:88%;display:flex;flex-direction:column}
@@ -393,6 +407,22 @@ input{font:inherit}
 .sheet .msgrow input{flex:1;min-width:0;background:#18191e;border:1px solid #2a2d33;border-radius:22px;color:#fff;padding:12px 14px;outline:none;font-size:15px}
 .sheet .msgrow input:focus{border-color:var(--neon)}
 .sheet .btn{margin-top:10px}
+.send2{padding-bottom:30px}
+.send2 h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.ssearch{display:flex;align-items:center;gap:8px;background:#1c1c1e;border-radius:12px;padding:0 12px;height:42px;color:#8e8e93}
+.ssearch input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font-size:16px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;margin:18px 0 6px;overflow-y:auto;min-height:0;flex:1;scrollbar-width:none}
+.sfr{display:flex;flex-direction:column;align-items:center;gap:7px}
+.sfr .av{position:relative;width:68px;height:68px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 2px transparent;transition:box-shadow .15s}
+.sfr.on .av{box-shadow:0 0 0 2.5px #111216,0 0 0 4.5px #fff}
+.sfr .ck{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;border:2px solid #111216}
+.sfr .ck svg{width:12px;height:12px}
+.sfr .nm{font-size:13px;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snone{grid-column:1/-1;text-align:center;color:#8e8e93;font-size:14px;padding:20px 0}
+.sacts{display:flex;justify-content:center;gap:28px;margin-top:14px;padding-top:14px;border-top:1px solid #222327}
+.sact{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:#fff}
+.sact .ci{width:54px;height:54px;border-radius:50%;background:#2a2a2d;display:grid;place-items:center}
+.sact:hover .ci{background:#36363a}
 /* timer */
 .timer{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:17px;background:rgba(255,255,255,.1);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .timer.sm{height:24px;font-size:12.5px;padding:0 9px}
@@ -463,15 +493,15 @@ input{font:inherit}
 /* ---------- responsive ---------- */
 @media (max-width:1100px) and (min-width:761px){.panel{width:340px}.panel h1{font-size:44px}}
 @media (max-width:760px){
-  body{overflow:auto}
-  .stage{height:auto;flex-direction:column;gap:0;padding:0;background:#000}
+  html,body{overflow:hidden;background:#000;overscroll-behavior:none}
+  .stage{height:100vh;height:100dvh;flex-direction:column;gap:0;padding:0;background:#000}
   .phone-wrap{transform:none!important;margin:0!important;width:100%}
   .aura{display:none}
   .phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}
   .screen-host{width:100%;height:100%;border-radius:0}
   .island,.homebar{display:none}
-  .panel{width:100%;height:auto;overflow:visible;padding:40px 20px 60px;order:2}
-  .panel h1{font-size:44px}
+  .panel{display:none!important}
+  .status>*{visibility:hidden}
 }
 </style>
   <script src="/_sdk/d44f5e0fd5063d99.data_sdk.js" type="text/javascript" integrity="sha512-fBLEtg2fmejJnKf5BFBq8nKjE18yD6tcctr7bkphZK8unNZ3BNffTqTcGrNqUJwV1/Pf15/8Taz2b1hZWOiH6A=="></script>
@@ -538,8 +568,8 @@ const I = {
   check:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>`,
   bigcheck:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F1305" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>`,
   flame:(c="#F28A2E")=>`<svg width="15" height="15" viewBox="0 0 24 24" fill="${c}"><path d="M12.5 2c.6 3.2-1 5-2.6 6.7C8.3 10.4 7 12 7 14.6A5 5 0 0 0 12 20a5 5 0 0 0 5-5.2c0-2-.9-3.4-1.8-4.4.1 1.4-.5 2.5-1.5 2.9.6-3.6-.3-8.4-1.2-11.3Z"/></svg>`,
-  friends:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 7v6M16 10h6"/></svg>`,
-  bell:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 21h4"/></svg>`,
+  friends:`<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="9.5" cy="7.5" r="4"/><path d="M2 20.2c0-4.1 3.4-6.7 7.5-6.7 2 0 3.8.6 5.1 1.7A5.5 5.5 0 0 0 13.3 21H2.9a.9.9 0 0 1-.9-.8z"/><circle cx="18.5" cy="17.5" r="4.5"/><path d="M18.5 15.3v4.4M16.3 17.5h4.4" stroke="#1c1c1e" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  bell:`<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v4.3l-1.7 2.9a1 1 0 0 0 .9 1.5h14.6a1 1 0 0 0 .9-1.5l-1.7-2.9V9A6.5 6.5 0 0 0 12 2.5z"/><path d="M9.2 19.2a2.9 2.9 0 0 0 5.6 0z"/></svg>`,
   sun:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD68E" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>`,
   optional:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD68E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l10 7-10 7z"/><path d="M19 5v14"/></svg>`,
   confetti:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD68E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-11 6.5 6.5z"/><path d="M7.2 12.2l4.6 4.6"/><path d="M13 4c.4 1.4-.2 2.6-1.4 3.2"/><path d="M20 11c-1.4-.4-2.6.2-3.2 1.4"/><path d="M16 3.5l.6 1.8M20.5 7.5l-1.8.6M17.5 8.5l1.6-1.6"/><circle cx="9.5" cy="4" r=".6" fill="#FFD68E"/><circle cx="21" cy="15.5" r=".6" fill="#FFD68E"/></svg>`,
@@ -566,18 +596,22 @@ const I = {
   smileW:`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:#fff"><circle cx="12" cy="12" r="9.5"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4M9 9.5h.01M15 9.5h.01" stroke-width="2.8"/></svg>`,
   eyeoff:`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>`,
   camO:`<svg width="22" height="22" viewBox="0 0 24 24" fill="#cfd1d6"><path d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>`,
-  pen:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M14 4h6v6" opacity="0"/></svg>`,
+  checkL:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+  link:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>`,
+  shareUp:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 3v11M8.5 6.5 12 3l3.5 3.5"/></svg>`,
+  save:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M8 10.5l4 4 4-4"/><path d="M5 15v3.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>`,
+  pen:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V13"/><path d="M18.4 3.6a2 2 0 0 1 2.9 2.9L12.5 15.3 9 16l.7-3.5z"/></svg>`,
   search:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>`,
   warnY:`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 1.6 20.8h20.8L12 2.8Z" fill="#FFCC00" stroke="#FFCC00" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.2v5.4" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.35" fill="#1a1a1a"/></svg>`,
   watch:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>`,
   play:`<svg width="14" height="14" viewBox="0 0 24 24" fill="#1F1305"><path d="M7 4.5v15l13-7.5L7 4.5Z"/></svg>`,
-  navF:`<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M20.6 3.4 3.7 10.6c-.8.3-.7 1.5.1 1.7l6.6 1.3 1.3 6.6c.2.8 1.4.9 1.7.1l7.2-16.9Z"/></svg>`,
-  person:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>`,
-  note:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>`,
-  home:`<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10l-9-7Z"/></svg>`,
-  chat:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z"/></svg>`,
-  cam:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></svg>`,
-  cal:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`,
+  navF:`<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M21.3 2.7a1 1 0 0 0-1.1-.2L3.1 9.6a1 1 0 0 0 .1 1.9l7 2.3 2.3 7a1 1 0 0 0 1.9.1l7.1-17.1a1 1 0 0 0-.2-1.1z"/></svg>`,
+  person:`<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="7.5" r="4.3"/><path d="M3.8 20.3C4.4 16 7.8 13.6 12 13.6s7.6 2.4 8.2 6.7a.9.9 0 0 1-.9 1H4.7a.9.9 0 0 1-.9-1z"/></svg>`,
+  note:`<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M9.5 6.2v9.4a3.3 3.3 0 1 0 1.8 2.9V9.4l8-1.7v6a3.3 3.3 0 1 0 1.8 2.9V3.6a1 1 0 0 0-1.2-1l-9.6 2.1a1 1 0 0 0-.8 1z"/></svg>`,
+  home:`<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 3.1a2.2 2.2 0 0 1 2.8 0l6.9 5.6c.5.4.7 1 .7 1.6v8.9a1.8 1.8 0 0 1-1.8 1.8H15v-5.5a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 9 15.5V21H4.8A1.8 1.8 0 0 1 3 19.2v-8.9c0-.6.3-1.2.7-1.6z"/></svg>`,
+  chat:`<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.3 2.7a1 1 0 0 0-1.1-.2L3.1 9.6a1 1 0 0 0 .1 1.9l7 2.3 2.3 7a1 1 0 0 0 1.9.1l7.1-17.1a1 1 0 0 0-.2-1.1z"/></svg>`,
+  cam:`<svg width="24" height="24" viewBox="0 0 24 24" fill="#000"><path d="M9.2 3.5a1.5 1.5 0 0 0-1.3.8L7 6H4.8A2.3 2.3 0 0 0 2.5 8.3v9.9a2.3 2.3 0 0 0 2.3 2.3h14.4a2.3 2.3 0 0 0 2.3-2.3V8.3A2.3 2.3 0 0 0 19.2 6H17l-.9-1.7a1.5 1.5 0 0 0-1.3-.8z"/><circle cx="12" cy="13" r="4.2" fill="#fff"/><circle cx="12" cy="13" r="2.6" fill="#000"/></svg>`,
+  cal:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="16.5" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 9.5h17" stroke="currentColor" stroke-width="1.9"/><path d="M8 2.8v3.4M16 2.8v3.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><g fill="currentColor"><rect x="6.5" y="12" width="2.6" height="2.4" rx=".6"/><rect x="10.7" y="12" width="2.6" height="2.4" rx=".6"/><rect x="14.9" y="12" width="2.6" height="2.4" rx=".6"/><rect x="6.5" y="16" width="2.6" height="2.4" rx=".6"/><rect x="10.7" y="16" width="2.6" height="2.4" rx=".6"/></g></svg>`,
   reset:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6M4 4v4.6h4.6"/></svg>`,
 };
 const gift = (s=84,id="g")=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill="none" aria-hidden="true">
@@ -589,13 +623,31 @@ const gift = (s=84,id="g")=>`<svg width="${s}" height="${s}" viewBox="0 0 100 10
   <rect x="45" y="31" width="10" height="57" fill="#2A1C0C"/>
   <circle cx="50" cy="30" r="5" fill="#2A1C0C"/></svg>`;
 
+const popper = (s=84,id="p")=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F3A867"/><stop offset=".5" stop-color="#FFCB7A"/><stop offset="1" stop-color="#FFE7A3"/></linearGradient>
+  <clipPath id="${id}c"><path d="M14 88 34 36l30 30Z"/></clipPath></defs>
+  <path d="M14 88 34 36l30 30Z" fill="url(#${id})"/>
+  <g clip-path="url(#${id}c)" fill="#2A1C0C"><path d="M18 60 46 88l-6 3-28-28Z"/><path d="M26 40 60 74l-6 4-34-34Z"/></g>
+  <ellipse cx="49" cy="51" rx="21.5" ry="5.5" transform="rotate(45 49 51)" fill="#2A1C0C"/>
+  <ellipse cx="49" cy="51" rx="18" ry="3.2" transform="rotate(45 49 51)" fill="#FFCB7A" opacity=".35"/>
+  <path d="M56 40c4-10 2-18-6-22" stroke="url(#${id})" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 46c9-6 18-5 24 2" stroke="url(#${id})" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 30c3-6 9-9 15-8" stroke="#2A1C0C" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="68" y="10" width="8" height="8" rx="1.6" transform="rotate(20 72 14)" fill="url(#${id})"/>
+  <rect x="84" y="58" width="7" height="7" rx="1.4" transform="rotate(-18 87 61)" fill="#2A1C0C"/>
+  <circle cx="40" cy="14" r="4" fill="url(#${id})"/>
+  <circle cx="88" cy="30" r="4.5" fill="url(#${id})"/>
+  <circle cx="78" cy="76" r="3.5" fill="url(#${id})"/>
+  <circle cx="30" cy="24" r="2.6" fill="#2A1C0C"/></svg>`;
+
 /* left panel: grouped steps */
+const STEP_ICON={"lock": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>", "intro": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/><path d=\"M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01\"/></svg>", "theme": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l4.5-11 6.5 6.5z\"/><path d=\"M7.2 12.2l4.6 4.6\"/><path d=\"M13 4c.4 1.4-.2 2.6-1.4 3.2\"/><path d=\"M20 11c-1.4-.4-2.6.2-3.2 1.4\"/><path d=\"M16 3.5l.6 1.8M20.5 7.5l-1.8.6M17.5 8.5l1.6-1.6\"/></svg>", "camera": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.6-2.2h5.2L16.2 7h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z\"/><circle cx=\"12\" cy=\"12.8\" r=\"3.4\"/></svg>", "feed": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8.5\" r=\"3.3\"/><path d=\"M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5\"/><path d=\"M15.5 5.6a3.3 3.3 0 0 1 0 5.8M17.5 14.8c1.9.7 3.1 2.3 3.5 4.7\"/></svg>", "recap": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"3.5\" width=\"12.5\" height=\"15\" rx=\"2.5\"/><path d=\"M5.5 7.2A2.5 2.5 0 0 0 3.5 9.6v8.4a2.5 2.5 0 0 0 2.5 2.5h8.4a2.5 2.5 0 0 0 2.4-2\"/><circle cx=\"12\" cy=\"7.5\" r=\"1.4\" fill=\"currentColor\"/></svg>"};
 const GROUPS = [
   ["", [
     {k:"lock", also:["missed"], t:"Daily notification", p:"Get notified when it’s time to BeReal or when friends post if you missed it.", links:[["BeReal time","lock"],["Missed notification","lockMissed"]]},
-    {k:"intro", t:"Theme Week intro", p:"One week every month. 7 days, 7 different themes.", links:[["Replay intro","intro"]]},
+    {k:"intro", t:"Theme Week popup", p:"One week every month. 7 days, 7 different themes.", links:[["Replay popup","intro"]]},
     {k:"theme", t:"Daily theme reveal", p:"Reveal today’s theme and see who’s already posted.", links:[["Reveal theme","theme"]]},
-    {k:"camera", t:"Take your BeReal", p:"Capture today’s theme within 2 minutes or post late.", links:[["Open camera","camera"],["Run out the clock","runout"]]},
+    {k:"camera", t:"Take your BeReal", p:"Join today’s theme, or skip it and post a regular BeReal.", links:[["Themed BeReal","camThemed"],["Without a theme","camNormal"]]},
     {k:"feed", also:["posted"], t:"Friends' feed", p:"Post to unlock your friends’ takes on the same theme.", links:[["Before you post","feedLocked"],["After you post","afterPost"]]},
     {k:"recap", t:"Theme Week recap", p:"A day-by-day recap of you and your friends’ Theme Week, with a reminder for next month.", links:[["Watch recap","recap"]]},
   ]],
@@ -651,6 +703,20 @@ intro(){ return `<div class="screen intro">${status()}
   <div class="foot"><button class="btn blue" data-go="theme">Let's BeReal</button></div>
   <div class="homebar"></div></div>`; },
 
+introPop(){ return `<div class="pop-dim" data-act="closepop"></div><div class="pop intro" role="dialog" aria-label="Theme Week"><button class="pop-x" data-act="closepop" aria-label="Close">${I.xS}</button>
+  <div class="body">
+    <div class="kicker">New this week</div>
+    <div class="big"><span>Theme</span><br><span>Week</span></div>
+    ${weekRow()}
+    <div class="lead">7 days. 7 themes.<br><span>A little inspiration for your everyday moments.</span></div>
+    <div class="how">
+      <div>${I.confetti}<span>A surprise theme drops each day this week.</span></div>
+      <div>${I.optional}<span>Totally optional, always.</span></div>
+      <div>${I.people}<span>See how friends took it.</span></div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn blue" data-act="letsgo">Let's BeReal</button></div></div>`; },
+
 theme(){ const rev=S.themeState==="revealed"; return `<div class="screen theme">${status()}
   <div class="top"><button class="side l" data-go="lock" aria-label="Close">${I.close}</button><span class="logo">BeReal.</span><span class="side r">${streak()}</span></div>
   ${timerHTML()}
@@ -664,8 +730,7 @@ theme(){ const rev=S.themeState==="revealed"; return `<div class="screen theme">
     </div></div>
     ${nudge(`<b>ariaax, jake.s</b> + 2 friends already posted their BeReal`)}
   </div>
-  <div class="foot"><button class="btn blue" data-act="themed" ${rev?"":"disabled"}>Take your BeReal</button>
-</div>
+  <div class="foot"><button class="btn blue" data-act="themed" ${rev?"":"disabled"}>Take your BeReal</button><button class="link" data-act="normal">Post without a theme</button></div>
   <div class="homebar"></div></div>`; },
 
 camera(){ const [m,s]=meImgs(); const c=S.cap;
@@ -675,6 +740,7 @@ camera(){ const [m,s]=meImgs(); const c=S.cap;
   <div class="top"><button class="side l" data-go="${S.themed?"theme":"lock"}" aria-label="Back">${I.back}</button><span class="logo">BeReal.</span><button class="side r" data-act="exitcam" aria-label="Close camera">${I.close}</button></div>
   <div class="body">
     ${timerHTML()}
+    ${S.themed?`<div class="camtheme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD68E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8zM12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg><span>Something Festive</span></div>`:""}
     <div class="vf"><div class="img main ${c==="live"?"live":""}" ${bg(m)} role="img" aria-label="Back camera"></div>
       <div class="inset ${c==="front"?"wait":""}">${c==="front"?`<div class="shim"></div>`:`<div class="img" ${bg(s)}></div>`}</div>${tag}</div>
     <div class="camctl"><button class="mini" aria-label="Flash">${I.flash}</button>
@@ -708,21 +774,21 @@ success(){ const [m,s]=meImgs(); return `<div class="screen success">${status()}
 
 recap(){ const sl=recapSlides(); const i=Math.min(S.ri||0,sl.length-1); const x=sl[i];
   const bars=`<div class="rbars${S.rpaused?" paused":""}">${sl.map((_,k)=>`<i class="${k<i?"done":k===i?"now":""}">${k===i&&x.type!=="end"?`<b style="animation-duration:${slideDur(x)}ms"></b>`:""}</i>`).join("")}</div>`;
-  const top=`<div class="rtop"><span class="rt">${gift(20,"gr")} Theme Week · Dec 21 – 27</span><span class="rbtns">${x.type!=="end"?`<button class="rx rp" data-act="rpause" aria-label="${S.rpaused?"Play":"Pause"} recap">${S.rpaused?I.rplay:I.rpause}</button>`:""}<button class="rx" data-act="closerecap" aria-label="Close recap">${I.close}</button></span></div>`;
+  const top=`<div class="rtop"><span class="rt">${popper(20,"pr")} Theme Week · Dec 21 – 27</span><span class="rbtns">${x.type!=="end"?`<button class="rx rp" data-act="rpause" aria-label="${S.rpaused?"Play":"Pause"} recap">${S.rpaused?I.rplay:I.rpause}</button>`:""}<button class="rx" data-act="closerecap" aria-label="Close recap">${I.close}</button></span></div>`;
   const nav=`<button class="rnav l" data-act="rprev" aria-label="Previous"></button><button class="rnav r" data-act="rnext" aria-label="Next"></button>`;
   let body="";
-  if(x.type==="intro") body=`<div class="rcoverbg" ${bg(FR.aria.back)}></div><div class="rglow"></div><div class="rcenter">${gift(64,"gi")}<div class="rk" style="margin-top:18px">Weekly Recap</div><h2>Your Theme Week</h2><p>Seven days, seven themes, and everything you and your friends shared.</p><div class="rpeople">${stack(["aria","jake","sera","ash"])}<span>You + 7 friends · ${sl.filter(z=>z.type==="post").length} BeReals</span></div></div>`;
+  if(x.type==="intro") body=`<div class="rcoverbg" ${bg(FR.aria.back)}></div><div class="rglow"></div><div class="rcenter">${popper(70,"pi")}<div class="rk" style="margin-top:18px">Weekly Recap</div><h2>Your Theme Week</h2><p>Seven days, seven themes, and everything you and your friends shared.</p><div class="rpeople">${stack(["aria","jake","sera","ash"])}<span>You + 7 friends · ${sl.filter(z=>z.type==="post").length} BeReals</span></div></div>`;
   if(x.type==="cover") body=`<div class="rcoverbg" ${bg(x.bg)}></div><div class="rglow"></div><div class="rcenter"><div class="rk">Day ${x.d+1} · ${WEEK[x.d][0]} ${WEEK[x.d][1]}</div><h2>${themeName(x.d)}</h2>${x.d===0?`<p>${THEME.q}</p>`:""}<div class="rpeople">${x.who}</div></div>`;
   if(x.type==="post") body=`<div class="rimg" ${bg(x.back)} role="img" aria-label="${esc(x.name)}'s BeReal"></div><div class="rshade"></div>${x.front?`<div class="rinset" ${bg(x.front)}></div>`:""}<span class="rday">${WEEK[x.d][0]}</span>
     <div class="rfoot"><div class="rwho"><span class="av" ${bg(x.av)}></span><div><b>${esc(x.name)}</b><span>${x.time} · <span class="${x.late?"":"ot"}">${x.late||"on time"}</span></span></div></div>${x.cap?`<div class="rcap">${esc(x.cap)}</div>`:""}</div>`;
-  if(x.type==="end") body=`<div class="rcenter rend">${gift(56,"ge")}<div class="rk" style="margin-top:16px">That's a Wrap</div><h2>See You<br>Next Month for Theme Week!</h2><p style="color:#d5d6da;text-align:start;direction:ltr;font-size:16px;line-height:1.45;line-height:round(down, 1.45em, 1px);font-family:var(--font)"><canva-richtext style="display:contents"><span style="font-kerning:normal">New month. New themes.<br>More memories.</span></canva-richtext></p>
+  if(x.type==="end") body=`<div class="rcenter rend">${popper(60,"pe")}<div class="rk" style="margin-top:16px">That's a Wrap</div><h2>See You<br>Next Month for Theme Week!</h2><p style="color:#d5d6da;text-align:start;direction:ltr;font-size:16px;line-height:1.45;line-height:round(down, 1.45em, 1px);font-family:var(--font)"><canva-richtext style="display:contents"><span style="font-kerning:normal">New month. New themes.<br>More memories.</span></canva-richtext></p>
     <button class="btn" data-act="remind">${S.remind?I.check+" We'll remind you":"Remind me"}</button><button class="link" data-act="replay">Watch again</button></div>`;
   return `<div class="screen recap">${status()}${body}${bars}${x.type!=="end"?nav:""}${S.rpaused&&x.type!=="end"?`<div class="rpaused">${I.rpause}<span>Paused</span></div>`:""}${top}<div class="homebar"></div></div>`; },
 
 feed(){ const [m,s]=meImgs(); const locked=!S.posted; const tw=S.feedTab==="theme";
   return `<div class="screen feed has-tabs">${status()}
   ${S.fresh?`<div class="toast"><div class="tick">${I.check}</div><div><b>BeReal posted${S.onTime?" on time!":"!"}</b><span>${S.onTime?"See what your friends shared.":"Posted "+S.lateMin+" min late. Late still counts."}</span></div></div>`:""}
-  <div class="fhead"><button class="ib" aria-label="Add friends">${I.friends}</button><span class="logo">BeReal.</span><span style="display:flex;gap:6px;align-items:center">${streak()}<button class="ib" aria-label="Notifications">${I.bell}</button></span></div>
+  <div class="fhead"><button class="ib" aria-label="Add friends">${I.friends}</button><span class="logo">BeReal.</span><span style="display:flex;gap:6px;align-items:center">${streak()}<button class="ib" aria-label="Notifications">${I.bell}<span class="nb">9+</span></button></span></div>
   <div class="ftabs"><button class="${!tw?"on":""}" data-ftab="friends">My Friends</button><button class="tw ${tw?"on":""}" data-ftab="theme">${I.confetti} Theme Week</button></div>
   <div class="body">
     ${tw?`<div class="banner"><span style="display:flex;align-items:center;gap:10px"><svg class="gift-o" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFD68E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8zM12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg><span><div class="t">Day 1 of 7</div><div class="h" style="color:#ffffff;text-align:start;direction:ltr;letter-spacing:-0.021em;font-size:18px;line-height:1.222;line-height:round(down, 1.222em, 1px);font-family:var(--font)"><canva-richtext style="display:contents"><span style="font-weight:800;font-kerning:normal">Something Festive</span></canva-richtext></div></span></span></div>`:""}
@@ -759,8 +825,8 @@ memories(){ const cal=S.memTab==="calendar"; const all=allMems();
   ${tabbar("mem")}<div class="homebar"></div></div>`; },
 
 chat(){ if(S.chat) return thread(S.chat);
-  const order=["jake","aria","sera",...Object.keys(S.threads).filter(k=>!["jake","aria","sera"].includes(k))];
-  const tm={jake:"now",aria:"2m",sera:"14m"};
+  const rec=S.recent||[]; const order=[...rec.filter(k=>S.threads[k]),...["jake","aria","sera",...Object.keys(S.threads)].filter((k,i,a)=>a.indexOf(k)===i&&!rec.includes(k))];
+  const tm={jake:"now",aria:"2m",sera:"14m"}; (S.recent||[]).forEach(k=>tm[k]="now");
   return `<div class="screen has-tabs">${status()}
   <div class="chathead">Chat<button class="compose" data-act="compose" aria-label="New message">${I.pen}</button></div>
   <label class="search">${I.search}<input id="csearch" placeholder="Search" value="${esc(S.csearch||"")}" autocomplete="off"></label>
@@ -806,14 +872,14 @@ function sharedCard(x){ const mine=x.post==="me"; const P=mine?{back:meImgs()[0]
   const locked=!mine&&!S.posted; const lab=mine?"Your BeReal":`${P.user}'s BeReal`;
   return `<div class="shared ${locked?"locked":""} ${mine?"mine":""}" ${locked?"":`data-act="openpost"`}><div class="sp"><div class="img" ${bg(P.back)}></div><div class="s"><div class="img" style="position:absolute;inset:0;background-image:url('${P.front}')"></div></div>
     ${locked?`<div class="lk">${I.eyeoff}<b>Post to view</b><span>Share yours to see it</span><button class="pill" data-act="camtab">Post a BeReal.</button></div>`:""}</div><div class="lab">${lab} · ${x.theme===false?"Today":THEME.name}</div></div>`; }
-function sendSheet(){ const p=S.send; const P=p==="me"?{back:meImgs()[0],user:"your BeReal"}:{back:FR[p].back,user:FR[p].user+"'s BeReal"};
-  const people=["aria","jake","sera","ash","autumn","lareina","shane"].filter(id=>id!==p); const n=S.sendTo.length;
-  return `<div class="sheet-bg" data-act="closesend"></div><div class="sheet" role="dialog" aria-label="Send to friends"><div class="grab"></div>
-    <h3>Send to friends</h3><div class="sub"></div>
-    <div class="prev"><span class="t"><span class="img" ${bg(P.back)}></span></span><div><b>${p==="me"?"My BeReal":esc(FR[p].user)}</b><span>${THEME.name} · Day 1</span></div></div>
-    <div class="plist">${people.map(id=>`<button class="prow ${S.sendTo.includes(id)?"on":""}" data-pick="${id}"><span class="av" ${bg(FR[id].front)}></span><b>${FR[id].user}</b><span class="ck">${S.sendTo.includes(id)?I.check:""}</span></button>`).join("")}</div>
-    <div class="msgrow"><input id="sendmsg" placeholder="Add a message…" maxlength="160" value="${esc(S.sendMsg||"")}" autocomplete="off"></div>
-    <button class="btn blue" data-act="dosend" ${n?"":"disabled"}>${n?`Send to ${n} ${n===1?"friend":"friends"}`:"Pick a friend"}</button></div>`; }
+function sendSheet(){ const p=S.send; const q=(S.sendQ||"").toLowerCase();
+  const people=["aria","jake","sera","ash","autumn","lareina","shane"].filter(id=>id!==p&&FR[id].user.toLowerCase().includes(q)); const n=S.sendTo.length;
+  const act=(a,ic,l)=>`<button class="sact" ${a?`data-act="${a}"`:"type=\"button\""}><span class="ci">${ic}</span>${l}</button>`;
+  return `<div class="sheet-bg" data-act="closesend"></div><div class="sheet send2" role="dialog" aria-label="Send to"><div class="grab"></div>
+    <h3>Send to</h3>
+    <label class="ssearch">${I.search}<input id="sendq" placeholder="Search" value="${esc(S.sendQ||"")}" autocomplete="off"></label>
+    <div class="sgrid">${people.map(id=>`<button class="sfr ${S.sendTo.includes(id)?"on":""}" data-pick="${id}"><span class="av" ${bg(FR[id].front)}>${S.sendTo.includes(id)?`<span class="ck">${I.check}</span>`:""}</span><span class="nm">${FR[id].user}</span></button>`).join("")||`<div class="snone">No friends found</div>`}</div>
+    ${n?`<button class="btn" data-act="dosend">Send to ${n} ${n===1?"friend":"friends"}</button>`:`<div class="sacts">${act("copylink",S.linkCopied?I.checkL:I.link,"Copy Link")}${act("",I.shareUp,"Share")}${act("",I.save,"Save")}</div>`}</div>`; }
 const WEEK=[["MON","Dec 21"],["TUE","Dec 22"],["WED","Dec 23"],["THU","Dec 24"],["FRI","Dec 25"],["SAT","Dec 26"],["SUN","Dec 27"]];
 const themeName=d=>d===0?"Something Festive":`Theme ${d+1}`;
 const FRONTS={[IMG["MAHeJ6iR0FA"]]:IMG["MAHeJ46hOGM"],[IMG["MAHeJ0Rq48A"]]:IMG["MAHeJ_fj2Vc"],[IMG["MAHeJ6yU0Y8"]]:IMG["MAHeJ51Gu3o"],[IMG["MAHeJ82stcg"]]:IMG["MAHeJybi45A"],[IMG["MAHeJxE9378"]]:IMG["MAHeJ0Kqto0"],[IMG["MAHeJwzWn28"]]:IMG["MAHeJw_1-lg"],[IMG["MAHeJ68gwsk"]]:IMG["MAHeJ0AOFBc"],[IMG["MAHeJ_X25ms"]]:IMG["MAHeJ50NC_Q"],[IMG["MAHeJzRfHSc"]]:IMG["MAHeJ0WMxC4"],[IMG["MAHeJ1OHPyg"]]:IMG["MAHeJ2a1MJo"],[IMG["MAHeJ5_6Bro"]]:IMG["MAHeJ3LTkU0"],[IMG["MAHeJ5bHc1E"]]:IMG["MAHeJ_07rcM"],[IMG["MAHeJz114MA"]]:IMG["MAHeJ4wKVj4"],[IMG["MAHeJ7p1Tbc"]]:IMG["MAHeJ1lBzb8"],[IMG["MAHeJynu-Cw"]]:IMG["MAHeJ_UAhDE"],[IMG["MAHeJ_HkU3I"]]:IMG["MAHeJwvGaPc"]};
@@ -856,9 +922,9 @@ function recapPause(on){ if(S.screen!=="recap"||on===!!S.rpaused) return; const 
   const b=document.querySelector(".rp"); if(b){ b.innerHTML=on?I.rplay:I.rpause; b.setAttribute("aria-label",(on?"Play":"Pause")+" recap"); }
   const scr=document.querySelector(".screen.recap"); const old=scr&&scr.querySelector(".rpaused"); if(old) old.remove();
   if(on&&scr){ const d=document.createElement("div"); d.className="rpaused"; d.innerHTML=I.rpause+"<span>Paused</span>"; scr.appendChild(d); } }
-function postedToFeed(){ go("feed"); S.fresh=true; S.bump=true; render(); later(4100,()=>{ S.fresh=false; S.bump=false; }); }
+function postedToFeed(){ S.feedTab=S.themed?"theme":"friends"; go("feed"); S.fresh=true; S.bump=true; render(); later(4100,()=>{ S.fresh=false; S.bump=false; }); }
 function openRecap(){ S.ri=0; go("recap"); recapGo(0); }
-function timerHTML(){ if(S.deadline==null) return ""; return `<div class="bigtimer" data-timer>${timerInner()}</div>`; }
+function timerHTML(){ if(S.deadline==null||(S.lateStart&&S.deadline<=Date.now())) return ""; return `<div class="bigtimer" data-timer>${timerInner()}</div>`; }
 function timerCls(){ const l=S.deadline-Date.now(); return l<=0?"late":l<30000?"low":""; }
 function timerInner(){ const l=S.deadline-Date.now(); if(l<=0) return "Late"; const t=Math.ceil(l/1000); return `${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}`; }
 setInterval(()=>{ if(S.deadline==null) return; document.querySelectorAll("[data-timer]").forEach(el=>{ const v=timerInner(); if(el.textContent!==v) el.textContent=v; }); },250);
@@ -877,21 +943,21 @@ function viewer(){ const x=allMems().find(m=>m.id===S.viewer); if(!x) return "";
 
 /* ---------- render ---------- */
 const app=document.getElementById("app"), panel=document.getElementById("panel");
-function renderPanel(){ const cur=(S.screen==="lock"&&S.lockMode==="missed")?"missed":(S.screen==="feed"&&S.fresh)?"posted":STEP_OF[S.screen]; let n=0;
-  panel.innerHTML=`<div class="eyebrow">Concept demo</div><h1><b class="wm" style="font-weight:inherit">BeReal.</b><span>Theme Week</span></h1>
+function renderPanel(){ const cur=S.introPop?"intro":(S.screen==="lock"&&S.lockMode==="missed")?"missed":(S.screen==="feed"&&S.fresh)?"posted":STEP_OF[S.screen]; let n=0;
+  panel.innerHTML=`<div class="eyebrow">PRODUCT demo</div><h1><b class="wm" style="font-weight:inherit">BeReal.</b><span>Theme Week</span></h1>
   <p class="lede" style="color:#a9abb2;text-align:start;direction:ltr;letter-spacing:0.01em;font-size:15px;line-height:1.55;font-family:var(--font)">A week of themed prompts designed to make everyday moments more exciting to capture and share on BeReal.</p>
   ${GROUPS.map(([g,items])=>`<div class="group">${g?`<div class="group-h">${g}</div>`:""}${items.map(it=>{n++;return `<div class="item ${cur===it.k||(it.also||[]).includes(cur)?"on":""}" data-jump="${it.links[0][1]}">
-    <span class="num">${n}</span><div><h3>${it.t}</h3><p>${it.p}</p><div class="links">${it.links.map(([l,a])=>`<button data-jump="${a}">${l} →</button>`).join("")}</div></div></div>`}).join("")}</div>`).join("")}
+    <span class="num" aria-label="Step ${n}">${STEP_ICON[it.k]||n}</span><div><h3>${it.t}</h3><p>${it.p}</p><div class="links">${it.links.map(([l,a])=>`<button data-jump="${a}">${l} →</button>`).join("")}</div></div></div>`}).join("")}</div>`).join("")}
   <button class="reset" data-act="reset">${I.reset} Reset prototype</button>`;
 }
 function render(keep){ const b=app.querySelector(".body"), y=keep&&b?b.scrollTop:0;
-  app.innerHTML=`<div class="island"></div>`+screens[S.screen]()+(S.viewer?viewer():"")+(S.send?sendSheet():"")+(S.sheet==="tag"?tagSheet():"")+(S.sheet==="music"?musicSheet():"")+(S.sent?`<div class="toast" style="z-index:90"><div class="tick">${I.check}</div><div><b>Sent!</b><span>${esc(S.sent)}</span></div></div>`:"");
+  app.innerHTML=`<div class="island"></div>`+screens[S.screen]()+(S.introPop?screens.introPop():"")+(S.viewer?viewer():"")+(S.send?sendSheet():"")+(S.sheet==="tag"?tagSheet():"")+(S.sheet==="music"?musicSheet():"")+(S.note?`<div class="toast" style="z-index:90"><div class="tick">${I.check}</div><div><b>${S.note[0]}</b><span>${S.note[1]}</span></div></div>`:"")+(S.sent?`<div class="toast" style="z-index:90"><div class="tick">${I.check}</div><div><b>Sent!</b><span>${esc(S.sent)}</span></div></div>`:"");
   if(keep){ const sc=app.querySelector(".screen"); if(sc) sc.classList.add("noanim"); const nb=app.querySelector(".body"); if(nb) nb.scrollTop=y; }
   renderPanel(); const ci=document.getElementById("cin"); if(ci) ci.focus(); if(S.focus){ const f=document.getElementById(S.focus); if(f){ f.focus(); f.setSelectionRange(f.value.length,f.value.length);} S.focus=null; }
   const tb=document.getElementById("tbody"); if(tb) tb.scrollTop=tb.scrollHeight;
 }
 const later=(ms,fn)=>{ const t=S.tok; setTimeout(()=>{ if(t===S.tok) fn(); },ms); };
-function go(s){ S.tok++; S.sheet=null; S.screen=s; S.send=null; S.sent=null; S.flash=false; S.uploading=false; S.viewer=null; S.bump=false; S.share=false;
+function go(s){ S.tok++; if(s!=="feed") S.introPop=false; S.sheet=null; S.screen=s; S.send=null; S.sent=null; S.flash=false; S.uploading=false; S.viewer=null; S.bump=false; S.share=false;
   if(s!=="feed") S.fresh=false; if(s!=="chat") S.chat=null;
   if(s==="theme"){ S.themeState="loading"; later(1900,()=>{ S.themeState="revealed"; const c=document.getElementById("card"); if(c){ c.classList.add("flip"); app.querySelector('[data-act="themed"]').removeAttribute("disabled"); } }); }
   if((s==="theme"||s==="camera"||s==="preview") && S.deadline==null && !S.posted) S.deadline=Date.now()+120000;
@@ -905,14 +971,17 @@ document.addEventListener("click",e=>{
   if(!t) return; e.stopPropagation(); const d=t.dataset;
   if(d.tagpick){ const k=d.tagpick; S.tagPick=S.tagPick.includes(k)?S.tagPick.filter(x=>x!==k):[...S.tagPick,k]; render(true); return; }
   if(d.song!=null&&d.song!==""&&t.matches("[data-song]")){ S.song=TRACKS[+d.song]; S.sheet=null; render(true); return; }
-  if(d.sendpost){ S.send=d.sendpost; S.sendTo=[]; S.sendMsg=""; render(true); return; }
+  if(d.sendpost){ S.send=d.sendpost; S.linkCopied=false; S.sendQ=""; S.sendTo=[]; S.sendMsg=""; render(true); return; }
   if(d.pick){ const k=d.pick; S.sendTo=S.sendTo.includes(k)?S.sendTo.filter(x=>x!==k):[...S.sendTo,k]; render(true); return; }
   if(d.jump){ const j=d.jump;
     if(j==="afterPost"){ S.themed=true; S.onTime=true; S.deadline=null; S.feedTab="theme"; S.sheet=null; S.send=null; S.viewer=null; if(!S.posted){ S.posted=true; S.streak=13; } postedToFeed(); return; }
     if(j==="postedToast"){ S.onTime=true; if(!S.posted){ S.posted=true; S.streak=13; } postedToFeed(); return; }
+    S.lateStart=false;
     if(j==="lock"){ S.lockMode="live"; S.deadline=null; S.posted=false; }
     if(j==="lockMissed"){ S.lockMode="missed"; S.deadline=null; S.posted=false; go("lock"); return; }
+    if(j==="intro"){ S.posted=false; S.lateStart=false; S.deadline=Date.now()+120000; S.introPop=true; go("feed"); return; }
     if(j==="recap"){ openRecap(); return; }
+    if(j==="camThemed"||j==="camNormal"){ S.themed=j==="camThemed"; S.deadline=null; S.posted=false; S.cap="live"; go("camera"); return; }
     if(j==="runout"){ S.themed=true; S.posted=false; go("camera"); S.deadline=Date.now()+6000; render(); return; }
     if(j==="camera"||j==="post"){ S.deadline=null; S.posted=false; }
     if(j==="jakeLocked"){ S.posted=false; S.unread.jake=false; go("chat"); S.chat="jake"; render(); return; }
@@ -936,7 +1005,7 @@ document.addEventListener("click",e=>{
     case "songclear": S.song=""; S.sheet=null; render(true); break;
     case "closesheet": S.sheet=null; render(true); break;
     case "exitcam": S.posted=false; S.feedTab=S.themed?"theme":"friends"; go("feed"); break;
-    case "notifmissed": S.first=false; S.posted=false; S.deadline=Date.now()-12*60000; S.feedTab="theme"; go("feed"); break;
+    case "notifmissed": S.posted=false; S.lateStart=true; S.deadline=Date.now()-12*60000; S.feedTab="theme"; S.introPop=S.first; S.first=false; go("feed"); break;
     case "openrecap": openRecap(); break;
     case "rpause": recapPause(!S.rpaused); break;
     case "rnext": if(S.rheld){S.rheld=false;break;} recapGo((S.ri||0)+1); break;
@@ -944,7 +1013,9 @@ document.addEventListener("click",e=>{
     case "closerecap": S.rtok++; go("memories"); break;
     case "replay": recapGo(0); break;
     case "remind": S.remind=!S.remind; render(true); break;
-    case "notif": S.deadline=Date.now()+120000; if(S.first){ S.first=false; go("intro"); } else go("theme"); break;
+    case "notif": S.lateStart=false; S.deadline=Date.now()+120000; if(S.first){ S.first=false; S.posted=false; S.introPop=true; go("feed"); } else go("theme"); break;
+    case "letsgo": S.introPop=false; go("theme"); break;
+    case "closepop": S.introPop=false; render(); break;
     case "normal": S.themed=false; go("camera"); break;
     case "themed": S.themed=true; go("camera"); break;
     case "camtab": if(S.posted){ S.themed=true; go("camera"); } else go("theme"); break;
@@ -956,11 +1027,14 @@ document.addEventListener("click",e=>{
     case "upload": upload(false); break;
     case "retry": upload(true); break;
     case "chatback": S.chat=null; render(); break;
-    case "closesend": S.send=null; render(true); break;
-    case "compose": S.send=S.posted?"me":"me"; S.sendTo=[]; S.sendMsg=""; render(true); break;
+    case "closesend": S.send=null; S.sendQ=""; S.linkCopied=false; render(true); break;
+    case "copylink": try{navigator.clipboard&&navigator.clipboard.writeText("https://bere.al/"+ME.user).catch(()=>{});}catch(_){} S.linkCopied=true; render(true); break;
+    case "compose": S.send="me"; S.linkCopied=false; S.sendQ=""; S.sendTo=[]; S.sendMsg=""; render(true); break;
     case "dosend": { if(!S.sendTo.length) break; const msg=(document.getElementById("sendmsg")||{}).value?.trim()||""; const p=S.send;
       S.sendTo.forEach(id=>{ (S.threads[id] ||= []).push({me:true, post:p}); if(msg) S.threads[id].push({me:true,t:msg}); });
-      S.sent="To "+S.sendTo.map(id=>FR[id].user).join(", "); S.send=null; render(true); later(2600,()=>{ S.sent=null; render(true); }); break; }
+      S.recent=[...S.sendTo,...(S.recent||[]).filter(k=>!S.sendTo.includes(k))];
+      const to=S.sendTo.slice(); S.send=null; S.sendQ=""; S.linkCopied=false;
+      go("chat"); S.chat=to.length===1?to[0]:null; S.sent="To "+to.map(id=>FR[id].user).join(", "); render(); later(2400,()=>{ S.sent=null; render(true); }); break; }
     case "openpost": go("feed"); break;
     case "closeview": S.viewer=null; render(true); break;
     case "hidefill": S.fillHidden=true; render(true); break;
@@ -969,7 +1043,7 @@ document.addEventListener("click",e=>{
       unread:{jake:true,aria:true,sera:false}, threads:{jake:[{them:true,post:"jake"},{them:true,t:"we finally put the lights up"}],aria:[{them:true,post:"aria"},{them:true,t:"wait look what i just posted!!"}],sera:[{me:true,t:"stop i wanna make gingerbread houses too"},{them:true,t:"u should!!"}]}}); go("lock"); break;
   }
 });
-document.addEventListener("input",e=>{ if(e.target.id==="cap") S.caption=e.target.value; if(e.target.id==="sendmsg") S.sendMsg=e.target.value; if(e.target.id==="csearch"){ S.csearch=e.target.value; S.focus="csearch"; render(true);} });
+document.addEventListener("input",e=>{ if(e.target.id==="cap") S.caption=e.target.value; if(e.target.id==="sendmsg") S.sendMsg=e.target.value; if(e.target.id==="sendq"){ S.sendQ=e.target.value; S.focus="sendq"; render(true);} if(e.target.id==="csearch"){ S.csearch=e.target.value; S.focus="csearch"; render(true);} });
 document.addEventListener("submit",e=>{ e.preventDefault();
   const cf=e.target.closest("[data-cform]"); if(cf){ const v=cf.querySelector("input").value.trim(); if(!v) return;
     (S.comments[cf.dataset.cform] ||= []).push(["phoebeezhangg",v]); S.openComment=null; render(true); return; }
