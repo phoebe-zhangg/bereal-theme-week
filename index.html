@@ -848,6 +848,12 @@ input{font:inherit}
 .mine .meta,.meta{font-size:12.5px!important;color:#7d8088!important;font-weight:400!important;line-height:1.35}
 .aud,.meta+.aud{font-size:12.5px!important;color:#7d8088!important;font-weight:400!important}
 .aud svg{width:13px!important;height:13px!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:760px){
+  .fhead .logo{font-size:22px}
+  .fhead .ib{width:36px;height:36px}
+  .post .who .av,.post .av{width:36px;height:36px}
+}
 </style>
   <script src="/_sdk/d44f5e0fd5063d99.data_sdk.js" type="text/javascript" integrity="sha512-fBLEtg2fmejJnKf5BFBq8nKjE18yD6tcctr7bkphZK8unNZ3BNffTqTcGrNqUJwV1/Pf15/8Taz2b1hZWOiH6A=="></script>
   <script src="/_sdk/e3ee00c4375314e0.editing_sdk.js" type="text/javascript" integrity="sha512-UJDsZZ0+MoRi3WyLB3Mcj9rlqWCdYC2gjMiJDEiTowitGGMLiD8gVj+auixrk9jos5wf0JLVZzj/LJYbybOY9w=="></script>
@@ -1679,7 +1685,7 @@ function gSetup(day,posted){ S.grp=S.grp&&S.grp.state==="active"?S.grp:(S.gRoute
 function gJump(j){ S.off=false; S.mePick=false; S.gAuto=false; if(S.lockMode==="gpick") S.lockMode="live";
   if(j==="recap"){ if(!S.posted){S.posted=true;S.streak=13;S.postThemed=true;} S.recapScope="all"; openRecap(); return true; }
   if(!j.startsWith("g")){ S.day=1; if(j!=="recap"){ S.grp=null; S.gRoute=null; S.invite=true; S.gsheet=null; S.gM=null; S.gInv=[]; } return false; }
-  S.gpop=null; S.gsheet=null; S.lateStart=false;
+  S.gpop=null; S.gsheet=null; S.lateStart=false; S.introPop=false; S.viewer=null; S.sheet=null; S.send=null; S.pd=null;
     if(j==="gCreate"||j==="gInvite"){ S.grp=null; S.gRoute=null; S.gM=null; S.gInv=[]; S.invite=true; S.day=1; S.deadline=null; if(!S.posted){S.posted=true;S.streak=13;S.postThemed=true;} S.postAud="friends"; S.feedTab="group"; S.themed=true; go("feed"); if(j==="gCreate"){ S.gsheet="invite"; S.gSel=[]; S.gName=""; render(true);} return true; }
   if(j==="gPool"){ S.grp=null; S.gRoute="accept"; S.gM=null; S.gInv=[]; gSetup(1,true); S.feedTab="group"; go("feed"); S.gsheet="pool"; S.gDraft=""; S.gFocus=true; render(true); return true; }
   if(j==="gDay2"||j==="gDay2Late"){ gSetup(2,false); S.aud="group"; S.lockMode=j==="gDay2"?"live":"missed"; go("lock"); return true; }
