@@ -94,6 +94,15 @@ input{font:inherit}
 .camtab{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .camtab:hover{background:#e6e6e6}
 .has-tabs .body{padding-bottom:110px}
+.panel .group{gap:10px}
+.item{gap:14px;padding:14px 14px}
+.item .num{width:26px;height:26px;border-radius:50%;border:1px solid #2c3039;font-size:12px}
+.item.on .num{border-color:#fff}
+.item h3{font-size:17px}
+.item p{line-height:1.5;margin-top:5px}
+.item .links{gap:6px 18px;margin-top:12px}
+.panel .lede{margin-bottom:26px}
+.reset{margin:26px 14px 0;padding:9px 16px;border:1px solid #2c3039;border-radius:999px;width:max-content}
 </style>
   <style>
 /* lock */
@@ -983,10 +992,10 @@ const STEP_ICON={"gpool":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" 
 const GROUPS = [
   ["", [
     {k:"intro", t:"Introducing Theme Week", p:"Two ways to join: follow the daily themes with your friends or participate with a private group.", links:[["Replay intro","intro"]]},
-    {k:"lock", also:["missed","theme","camera"], t:"Daily BeReal", p:"Discover today's theme when BeReal goes off. Follow the theme or post as usual — it's up to you.", links:[["Time to BeReal","lock"],["Missed notification","lockMissed"]]},
-    {k:"feed", also:["posted"], t:"See how your friends interpret it", p:"The same familiar feed, with gold borders highlighting themed BeReals.", links:[["Before you post","feedLocked"],["After you post","afterPost"]]},
+    {k:"lock", also:["missed","theme","camera"], t:"Daily BeReal", p:"Discover today's theme when BeReal goes off. Follow the theme or post as usual.", links:[["Time to BeReal","lock"],["Missed notification","lockMissed"]]},
+    {k:"feed", also:["posted"], t:"See how your friends interpret it", p:"The same familiar feed, now with gold borders highlighting themed BeReals.", links:[["Before you post","feedLocked"],["After you post","afterPost"]]},
     {k:"gstart", also:["gpool"], t:"Make it your own", p:"Create a private group with close friends and add your own themes anytime.", links:[["Create a group","gCreate"],["Accept an invite","gInvite"],["Our themes","gPool"]]},
-    {k:"greveal", also:["gfeed"], t:"BeReal with your group", p:"Each day, the roulette picks a theme from your group's shared collection. Post just to your group or share with all your friends.", links:[["Group BeReal time","gDay2"],["Missed notification","gDay2Late"],["Group feed","gFeedPosted"]]},
+    {k:"greveal", also:["gfeed"], t:"BeReal with your group", p:"Discover your group's daily theme and share with your group or all your friends.", links:[["Time to BeReal","gDay2"],["Missed notification","gDay2Late"],["Group feed","gFeedPosted"]]},
     {k:"recap", t:"Your week, in BeReals", p:"A look back at the moments you and your friends shared throughout Theme Week.", links:[["Friends recap","recap"],["Group recap","gRecap"]]},
   ]],
 ];
@@ -1052,8 +1061,8 @@ introPop(){ return `<div class="pop-dim" data-act="closepop"></div><div class="p
     <div class="ihr"></div>
     <div class="isec">Two ways to participate</div>
     <div class="iway">
-      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3.5l1.6 4.4a3 3 0 0 0 1.8 1.8L17.8 11.3l-4.4 1.6a3 3 0 0 0-1.8 1.8L10 19.1l-1.6-4.4a3 3 0 0 0-1.8-1.8L2.2 11.3l4.4-1.6a3 3 0 0 0 1.8-1.8z"/><path d="M18.5 2.5v4M16.5 4.5h4"/></svg><span><b>Follow the daily theme</b>Follow BeReal's daily theme and share your post to My Friends.</span></div>
-      <div>${gIcon}<span><b>Participate with a group</b>Create a private group, add your own themes, and see what the roulette picks each day.</span></div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3.5l1.6 4.4a3 3 0 0 0 1.8 1.8L17.8 11.3l-4.4 1.6a3 3 0 0 0-1.8 1.8L10 19.1l-1.6-4.4a3 3 0 0 0-1.8-1.8L2.2 11.3l4.4-1.6a3 3 0 0 0 1.8-1.8z"/><path d="M18.5 2.5v4M16.5 4.5h4"/></svg><span><b>Follow the daily theme</b>Put your own spin on today's theme and share it with friends.</span></div>
+      <div>${gIcon}<span><b>Join with a group</b>Create a private group and let the roulette pick from BeReal’s themes and your own.</span></div>
     </div>
     <div class="ihr"></div>
     <div class="iway inote"><div>${I.camO.replace("#cfd1d6","#FFD68E")}<span>Not feeling the theme? Post as usual.</span></div></div>
