@@ -1004,7 +1004,7 @@ const GROUPS = [
     {k:"lock", also:["missed","theme","camera"], t:"Daily BeReal", p:"Discover today's theme when BeReal goes off. Follow the theme or post as usual.", links:[["Time to BeReal","lock"],["Missed notification","lockMissed"]]},
     {k:"feed", also:["posted"], t:"See how your friends interpret it", p:"The same familiar feed, now with gold borders highlighting themed BeReals.", links:[["Before you post","feedLocked"],["After you post","afterPost"]]},
     {k:"gstart", also:["gpool"], t:"Make it your own", p:"Create a private group with close friends and add your own themes anytime.", links:[["Create a group","gCreate"],["Accept an invite","gInvite"],["Our themes","gPool"]]},
-    {k:"greveal", also:["gfeed"], t:"BeReal with your group", p:"Discover your group's daily theme and share with your group or all your friends.", links:[["Time to BeReal","gDay2"],["Missed notification","gDay2Late"],["Group feed","gFeedPosted"]]},
+    {k:"greveal", also:["gfeed"], t:"BeReal with your group", p:"Discover your group's daily theme and share with your group or all your friends.", links:[["Time to BeReal","gDay2"],["Missed notification","gFeedLocked"],["Group feed","gFeedPosted"]]},
     {k:"recap", t:"Your week, in BeReals", p:"A look back at the moments you and your friends shared throughout Theme Week.", links:[["Friends recap","recap"],["Group recap","gRecap"]]},
   ]],
 ];
@@ -1341,12 +1341,13 @@ document.addEventListener("click",e=>{
   if(d.sendpost){ S.send=d.sendpost; S.linkCopied=false; S.sendQ=""; S.sendTo=[]; S.sendMsg=""; render(true); return; }
   if(d.pick){ const k=d.pick; S.sendTo=S.sendTo.includes(k)?S.sendTo.filter(x=>x!==k):[...S.sendTo,k]; render(true); return; }
   if(d.jump){ const j=d.jump; if(typeof gJump==="function"&&gJump(j)) return;
+    S.introPop=false; S.gsheet=null; S.gpop=null; S.gM=null; S.sheet=null; S.send=null; S.viewer=null; S.pd=null; S.openComment=null; S.share=false;
     if(j==="afterPost"){ S.themed=true; S.postThemed=true; S.postAud="friends"; S.onTime=true; S.deadline=null; S.feedTab="friends"; S.sheet=null; S.send=null; S.viewer=null; if(!S.posted){ S.posted=true; S.streak=13; } postedToFeed(); return; }
     if(j==="postedToast"){ S.postThemed=S.themed!==false; S.onTime=true; if(!S.posted){ S.posted=true; S.streak=13; } postedToFeed(); return; }
     S.lateStart=false;
     if(j==="lock"){ S.lockMode="live"; S.deadline=null; S.posted=false; }
     if(j==="lockMissed"){ S.lockMode="missed"; S.deadline=null; S.posted=false; go("lock"); return; }
-    if(j==="intro"){ S.posted=false; S.lateStart=false; S.deadline=Date.now()+120000; S.introPop=true; go("feed"); return; }
+    if(j==="intro"){ S.feedTab="friends"; S.posted=false; S.lateStart=false; S.deadline=Date.now()+120000; S.introPop=true; go("feed"); return; }
     if(j==="recap"){ if(!S.posted){S.posted=true;S.streak=13;S.postThemed=true;} openRecap(); return; }
     if(j==="camThemed"||j==="camNormal"){ S.themed=j==="camThemed"; S.deadline=null; S.posted=false; S.cap="live"; go("camera"); return; }
     if(j==="runout"){ S.themed=true; S.posted=false; go("camera"); S.deadline=Date.now()+6000; render(); return; }
@@ -1689,7 +1690,7 @@ function gJump(j){ S.off=false; S.mePick=false; S.gAuto=false; if(S.lockMode==="
     if(j==="gCreate"||j==="gInvite"){ S.grp=null; S.gRoute=null; S.gM=null; S.gInv=[]; S.invite=true; S.day=1; S.deadline=null; if(!S.posted){S.posted=true;S.streak=13;S.postThemed=true;} S.postAud="friends"; S.feedTab="group"; S.themed=true; go("feed"); if(j==="gCreate"){ S.gsheet="invite"; S.gSel=[]; S.gName=""; render(true);} return true; }
   if(j==="gPool"){ S.grp=null; S.gRoute="accept"; S.gM=null; S.gInv=[]; gSetup(1,true); S.feedTab="group"; go("feed"); S.gsheet="pool"; S.gDraft=""; S.gFocus=true; render(true); return true; }
   if(j==="gDay2"||j==="gDay2Late"){ gSetup(2,false); S.aud="group"; S.lockMode=j==="gDay2"?"live":"missed"; go("lock"); return true; }
-  if(j==="gFeedLocked"){ gSetup(2,false); S.feedTab="group"; go("feed"); return true; }
+  if(j==="gFeedLocked"){ gSetup(2,false); S.lateStart=true; S.deadline=Date.now()-14*60000; S.feedTab="group"; go("feed"); return true; }
   if(j==="gFeedPosted"){ gSetup(2,true); S.postAud="group"; S.themed=true; S.onTime=true; S.feedTab="group"; go("feed"); return true; }
   if(j==="gRecap"){ if(!S.posted){S.posted=true;S.streak=13;S.postThemed=true;} if(!gActive()) S.grp=gDefault(); S.recapScope="group"; openRecap(); return true; }
   return true; }
@@ -1718,7 +1719,7 @@ document.addEventListener("click",e=>{ const t=e.target.closest("[data-g]"); if(
     case "skipspin": gReveal(); break;
     case "tomorrow": S.day=2; S.posted=false; S.themed=false; S.lockMode="live"; S.deadline=null; S.aud="group"; go("lock"); break;
     case "notif": S.lateStart=false; S.deadline=Date.now()+120000; go("theme"); break;
-    case "notiflate": S.lateStart=true; S.deadline=Date.now()-14*60000; go("theme"); break;
+    case "notiflate": S.lateStart=true; S.deadline=Date.now()-14*60000; S.posted=false; S.feedTab="group"; go("feed"); break;
     case "ttoggle": S.themed=!S.themed; render(true); break;
     case "aud": S.aud=S.aud==="group"?"friends":"group"; render(true); break;
     case "recapsheet": S.gsheet="recap"; if(!gActive()) S.recapScope="all"; render(true); break;
