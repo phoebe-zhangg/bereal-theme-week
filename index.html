@@ -1690,7 +1690,7 @@ function gJump(j){ S.off=false; S.mePick=false; S.gAuto=false; if(S.lockMode==="
     if(j==="gCreate"||j==="gInvite"){ S.grp=null; S.gRoute=null; S.gM=null; S.gInv=[]; S.invite=true; S.day=1; S.deadline=null; if(!S.posted){S.posted=true;S.streak=13;S.postThemed=true;} S.postAud="friends"; S.feedTab="group"; S.themed=true; go("feed"); if(j==="gCreate"){ S.gsheet="invite"; S.gSel=[]; S.gName=""; render(true);} return true; }
   if(j==="gPool"){ S.grp=null; S.gRoute="accept"; S.gM=null; S.gInv=[]; gSetup(1,true); S.feedTab="group"; go("feed"); S.gsheet="pool"; S.gDraft=""; S.gFocus=true; render(true); return true; }
   if(j==="gDay2"||j==="gDay2Late"){ gSetup(2,false); S.aud="group"; S.lockMode=j==="gDay2"?"live":"missed"; go("lock"); return true; }
-  if(j==="gFeedLocked"){ gSetup(2,false); S.lateStart=true; S.deadline=Date.now()-14*60000; S.feedTab="group"; go("feed"); return true; }
+  if(j==="gFeedLocked"){ gSetup(2,false); S.posted=false; S.lockMode="missed"; S.deadline=null; S.feedTab="group"; go("lock"); return true; }
   if(j==="gFeedPosted"){ gSetup(2,true); S.postAud="group"; S.themed=true; S.onTime=true; S.feedTab="group"; go("feed"); return true; }
   if(j==="gRecap"){ if(!S.posted){S.posted=true;S.streak=13;S.postThemed=true;} if(!gActive()) S.grp=gDefault(); S.recapScope="group"; openRecap(); return true; }
   return true; }
