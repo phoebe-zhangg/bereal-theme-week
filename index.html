@@ -1147,7 +1147,7 @@ recap(){ const sl=recapSlides(); const i=Math.min(S.ri||0,sl.length-1); const x=
 
 feed(){ const [m,s]=meImgs(); const locked=!S.posted; const tw=S.feedTab==="theme";
   return `<div class="screen feed has-tabs">${status()}
-  ${S.fresh?`<div class="toast"><div class="tick">${I.check}</div><div><b>BeReal posted${S.onTime?" on time!":"!"}</b><span>See what your friends shared.</span></div></div>`:""}
+  ${(S.fresh&&Date.now()<(S.freshUntil||0))?`<div class="toast"><div class="tick">${I.check}</div><div><b>BeReal posted${S.onTime?" on time!":"!"}</b><span>See what your friends shared.</span></div></div>`:""}
   <div class="fhead"><button class="ib" aria-label="Add friends">${I.friends}</button><span class="logo">BeReal.</span><span style="display:flex;gap:6px;align-items:center">${streak()}<button class="ib" aria-label="Notifications">${I.bell}<span class="nb">9+</span></button></span></div>
   <div class="ftabs"><button class="${!tw?"on":""}" data-ftab="friends">My Friends</button><button class="tw ${tw?"on":""}" data-ftab="theme">${I.confetti} Theme Week</button></div>
   <div class="body">
@@ -1289,7 +1289,7 @@ function recapPause(on){ if(S.screen!=="recap"||on===!!S.rpaused) return; const 
   const b=document.querySelector(".rp"); if(b){ b.innerHTML=on?I.rplay:I.rpause; b.setAttribute("aria-label",(on?"Play":"Pause")+" recap"); }
   const scr=document.querySelector(".screen.recap"); const old=scr&&scr.querySelector(".rpaused"); if(old) old.remove();
   if(on&&scr){ const d=document.createElement("div"); d.className="rpaused"; d.innerHTML=I.rpause+"<span>Paused</span>"; scr.appendChild(d); } }
-function postedToFeed(){ S.feedTab=(S.themed&&canGroup()&&S.postAud==="group")?"group":"friends"; go("feed"); S.fresh=true; S.bump=true; render(); later(4100,()=>{ S.fresh=false; S.bump=false; }); }
+function postedToFeed(){ S.feedTab=(S.themed&&canGroup()&&S.postAud==="group")?"group":"friends"; go("feed"); S.fresh=true; S.bump=true; S.freshUntil=Date.now()+4000; render(); setTimeout(()=>{ if(Date.now()>=S.freshUntil){ S.fresh=false; S.bump=false; const t=document.querySelector(".toast"); if(t) t.remove(); } },4100); }
 function openRecap(){ S.ri=0; go("recap"); recapGo(0); }
 function timerHTML(){ if(S.deadline==null||(S.lateStart&&S.deadline<=Date.now())) return ""; return `<div class="bigtimer" data-timer>${timerInner()}</div>`; }
 function timerCls(){ const l=S.deadline-Date.now(); return l<=0?"late":l<30000?"low":""; }
@@ -1582,7 +1582,7 @@ function gTab(locked){
 screens.feed=function(){ const locked=!S.posted; const gt=S.feedTab==="group";
   const dot=!S.grp&&S.posted&&!S.gSeen?`<i class="gdot"></i>`:"";
   return `<div class="screen feed has-tabs">${status()}
-  ${S.fresh?`<div class="toast"><div class="tick">${I.check}</div><div><b>BeReal posted${S.onTime?" on time!":"!"}</b><span>${gt?"See what your group shared.":"See what your friends shared."}</span></div></div>`:""}
+  ${(S.fresh&&Date.now()<(S.freshUntil||0))?`<div class="toast"><div class="tick">${I.check}</div><div><b>BeReal posted${S.onTime?" on time!":"!"}</b><span>${gt?"See what your group shared.":"See what your friends shared."}</span></div></div>`:""}
   <div class="fhead"><button class="ib" aria-label="Add friends">${I.friends}</button><span class="logo">BeReal.</span><span style="display:flex;gap:6px;align-items:center">${streak()}<button class="ib" aria-label="Notifications">${I.bell}<span class="nb">9+</span></button></span></div>
   <div class="ftabs"><button class="${!gt?"on":""}" data-ftab="friends">My Friends</button><button class="tw ${gt?"on":""}" data-ftab="group">${gIcon} My Group${dot}</button></div>
   <div class="body">${gt?gTab(locked):friendsTab(locked)}</div>${tabbar("home")}<div class="homebar"></div></div>`; };
