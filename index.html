@@ -103,6 +103,7 @@ input{font:inherit}
 .item .links{gap:6px 18px;margin-top:12px}
 .panel .lede{margin-bottom:26px}
 .reset{margin:26px 14px 0;padding:9px 16px;border:1px solid #2c3039;border-radius:999px;width:max-content}
+.pfoot{margin:22px 12px 0;font-size:13px;line-height:1.55;color:#5f6269;max-width:360px}
 </style>
   <style>
 /* lock */
@@ -1138,7 +1139,7 @@ recap(){ const sl=recapSlides(); const i=Math.min(S.ri||0,sl.length-1); const x=
   const top=`<div class="rtop"><span class="rt">${popper(20,"pr")} Theme Week · Dec 21 – 27</span><span class="rbtns">${x.type!=="end"?`<button class="rx rp" data-act="rpause" aria-label="${S.rpaused?"Play":"Pause"} recap">${S.rpaused?I.rplay:I.rpause}</button>`:""}<button class="rx" data-act="closerecap" aria-label="Close recap">${I.close}</button></span></div>`;
   const nav=`<button class="rnav l" data-act="rprev" aria-label="Previous"></button><button class="rnav r" data-act="rnext" aria-label="Next"></button>`;
   let body="";
-  if(x.type==="intro") body=`<div class="rcoverbg" ${bg(FR.aria.back)}></div><div class="rglow"></div><div class="rcenter">${popper(70,"pi")}<div class="rk" style="margin-top:18px">Weekly Recap</div><h2>Your Theme Week</h2><p>A look back at your week together.</p><div class="rpeople">${stack(S.recapScope==="group"&&gActive()?S.grp.members.slice(0,4):["aria","jake","sera","ash"])}<span>${S.recapScope==="group"&&gActive()?"You + "+S.grp.members.length+" · "+esc(S.grp.name):"You + 9 friends"} · ${sl.filter(z=>z.type==="post").length} BeReals</span></div></div>`;
+  if(x.type==="intro") body=`<div class="rcoverbg" ${bg(FR.aria.back)}></div><div class="rglow"></div><div class="rcenter">${popper(70,"pi")}<div class="rk" style="margin-top:18px">Theme Week Recap</div><h2>Your Theme Week</h2><p>A look back at your week together.</p><div class="rpeople">${stack(S.recapScope==="group"&&gActive()?S.grp.members.slice(0,4):["aria","jake","sera","ash"])}<span>${S.recapScope==="group"&&gActive()?"You + "+S.grp.members.length+" · "+esc(S.grp.name):"You + 9 friends"} · ${sl.filter(z=>z.type==="post").length} BeReals</span></div></div>`;
   if(x.type==="cover") body=`<div class="rcoverbg" ${bg(x.bg)}></div><div class="rglow"></div><div class="rcenter"><div class="rk">Day ${x.d+1} of 7 · ${WEEK[x.d][0]} ${WEEK[x.d][1]}</div><h2>${esc(x.title||themeName(x.d))}</h2><div class="rpeople">${x.who}</div></div>`;
   if(x.type==="post") body=`<div class="rimg" ${bg(x.back)} role="img" aria-label="${esc(x.name)}'s BeReal"></div><div class="rshade"></div>${x.front?`<div class="rinset" ${bg(x.front)}></div>`:""}<span class="rday">${WEEK[x.d][0]}</span>
     <div class="rfoot"><div class="rwho"><span class="av" ${bg(x.av)}></span><div><b>${esc(x.name)}</b><span>${x.time}${x.late?"":` · <span class="ot">on time</span>`}</span></div></div>${x.cap?`<div class="rcap">${esc(x.cap)}</div>`:""}${x.cm&&x.cm.length?`<div class="rcm">${x.cm.map(([u,t,r])=>`<div><b>${esc(u)}</b> ${r?`<span class="rat">@${esc(r)}</span> `:""}${esc(t)}</div>`).join("")}</div>`:""}</div>`;
@@ -1316,7 +1317,8 @@ function renderPanel(){ let cur=S.introPop?"intro":(S.screen==="lock"&&S.lockMod
   <p class="lede" style="color:#a9abb2;text-align:start;direction:ltr;letter-spacing:0.01em;font-size:15px;line-height:1.55;font-family:var(--font)">One week every month, seven daily themes, and a little more fun in the moments you already share.</p>
   ${GROUPS.map(([g,items])=>`<div class="group">${g?`<div class="group-h">${g}</div>`:""}${items.map(it=>{n++;return `<div class="item ${cur===it.k||(it.also||[]).includes(cur)?"on":""}" data-jump="${it.links[0][1]}">
     <span class="num" aria-label="Step ${n}">${String(n).padStart(2,"0")}</span><div><h3>${it.t}</h3><p>${it.p}</p><div class="links">${it.links.map(([l,a])=>`<button data-jump="${a}">${l} →</button>`).join("")}</div></div></div>`}).join("")}</div>`).join("")}
-  <button class="reset" data-act="reset">${I.reset} Reset demo</button>`;
+  <button class="reset" data-act="reset">${I.reset} Reset demo</button>
+  <p class="pfoot">Unofficial concept. Some experiences, including the recap, are fast-forwarded to demonstrate different stages of Theme Week.</p>`;
 }
 function render(keep){ const b=app.querySelector(".body"), y=keep&&b?b.scrollTop:0;
   app.innerHTML=`<div class="island"></div>`+screens[S.screen]()+(S.introPop?screens.introPop():"")+(S.viewer?viewer():"")+(S.pd?pdView():"")+(S.send?sendSheet():"")+(S.sheet==="tag"?tagSheet():"")+(S.sheet==="music"?musicSheet():"")+(S.note?`<div class="toast" style="z-index:90"><div class="tick">${I.check}</div><div><b>${S.note[0]}</b><span>${S.note[1]}</span></div></div>`:"")+(S.sent?`<div class="toast" style="z-index:90"><div class="tick">${I.check}</div><div><b>Sent!</b><span>${esc(S.sent)}</span></div></div>`:"");
@@ -1572,7 +1574,7 @@ function gTab(locked){
       <div class="grows"><div class="gjl">Friends joining Theme Week</div>${["aria","jake"].map(id=>`<div class="grow"><span class="av" ${bg(FR[id].front)}></span><div><b>${FR[id].user}</b><span>Joined Theme Week today</span></div></div>`).join("")}
       <div class="grow">${stack(["sera","ash","lareina"])}<b>And 5 more</b></div></div>
       <button class="btn" ${S.gRoute==="accept"?"":`data-g="create"`}>Create a group</button></div></div>
-    <p class="gnote" style="text-align:center">Get group themes instead of BeReal's daily themes.<br>Share with your group or all your friends.</p>
+    <p class="gnote" style="text-align:center">Make Theme Week your own with a group of friends.<br>Share your BeReals with just your group or all your friends.</p>
     ${S.invite?`<div class="gsec">Invites</div><div class="ginv"><span class="av" ${bg(FR.piper.front)}></span><div class="tx"><b>pieepham</b> invited you to <b>trio &lt;3</b><span>with hailzzii</span></div><button class="gacc" ${S.gRoute==="create"?"":`data-g="accept"`}>Accept</button><button class="gdec" data-g="decline" aria-label="Decline">${I.xS}</button></div>`:""}`;
   const g=S.grp;
   if(g.state==="waiting") return gHead()+`<div class="gbox"><div class="gbh"><b>Waiting for everyone to join</b><span>${g.joined.length}/${g.members.length} joined</span></div>
